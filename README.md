@@ -33,3 +33,9 @@ SELECT
 FROM ActionDiff
 WHERE previous_time IS NOT NULL
 GROUP BY emp_id;
+
+output:
+emp_id  avg_time_difference_minutes
+2 20.00
+1 30.00
+
