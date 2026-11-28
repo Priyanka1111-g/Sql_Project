@@ -1,1 +1,35 @@
 # Sql_Project
+
+CREATE TABLE EmployeeActions (
+    emp_id INT,
+    action VARCHAR(50),
+    action_time DATETIME
+);
+
+INSERT INTO EmployeeActions (emp_id, action, action_time)
+VALUES
+(1, 'login',  '2025-10-14 09:00:00'),
+(1, 'browse', '2025-10-14 09:20:00'),
+(1, 'logout', '2025-10-14 10:00:00'),
+(2, 'login',  '2025-10-14 09:10:00'),
+(2, 'logout', '2025-10-14 09:30:00');
+
+WITH ActionDiff AS (
+    SELECT
+        emp_id,
+        action_time,
+        LAG(action_time) OVER (
+            PARTITION BY emp_id
+            ORDER BY action_time
+        ) AS previous_time
+    FROM EmployeeActions
+)
+SELECT
+    emp_id,
+    ROUND(
+        AVG(TIMESTAMPDIFF(SECOND, previous_time, action_time)) / 60,
+        2
+    ) AS avg_time_difference_minutes
+FROM ActionDiff
+WHERE previous_time IS NOT NULL
+GROUP BY emp_id;
