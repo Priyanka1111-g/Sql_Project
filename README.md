@@ -39,3 +39,7 @@ emp_id  avg_time_difference_minutes
 2 20.00
 1 30.00
 
+In mu sql we can use IFNULL to reolace Null to any value 
+
+SELECT COUNT(distinct
+IFNULL(department,' NA'))FROM employees ;
