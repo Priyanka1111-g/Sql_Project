@@ -43,3 +43,13 @@ In mu sql we can use IFNULL to reolace Null to any value
 
 SELECT COUNT(distinct
 IFNULL(department,' NA'))FROM employees ;
+
+
+----Hightest salay ---CTE
+
+with CTE AS 
+(SELECT ID,NAME,DEPT,salary,
+rank() over (order by salary desc) as rnk
+from emp)
+select * from cte where rnk =1
+
