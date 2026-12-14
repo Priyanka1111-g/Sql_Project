@@ -51,5 +51,5 @@ with CTE AS
 (SELECT ID,NAME,DEPT,salary,
 rank() over (order by salary desc) as rnk
 from emp)
-select * from cte where rnk =1
+select ID,NAME,DEPT,salary from cte where rnk =1
 
