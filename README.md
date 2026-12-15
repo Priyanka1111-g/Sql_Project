@@ -53,3 +53,11 @@ rank() over (order by salary desc) as rnk
 from emp)
 select ID,NAME,DEPT,salary from cte where rnk =1
 
+
+
+with cte1 as (
+select id, name,salary,dept,
+dense_rank() over (partition by dept order by salary desc) as dense_rnk
+from emp)
+select id,name,salary,dept frpm cte1 where rnk=1
+
