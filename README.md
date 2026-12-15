@@ -61,3 +61,17 @@ dense_rank() over (partition by dept order by salary desc) as dense_rnk
 from emp)
 select id,name,salary,dept frpm cte1 where dense_rnk=1
 
+------Lead and lag---
+
+Lead----it is used to swift in upword direction and swifted area will display NULL
+select id,name,salary,dept,
+lead(salary ,1) over(order by salary desc) as ld
+from emp
+
+Lag-----it is used to swift in downword direction 
+select id,name,salary,dept,
+lag(salary ,1) over(order by salary desc) as ld
+from emp
+
+
+
